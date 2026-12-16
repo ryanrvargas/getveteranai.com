@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react'
-import { ArrowRight, CheckCircle2, Code2, Handshake, Mail, Workflow } from 'lucide-react'
+import { ArrowRight, CheckCircle2, BrainCircuit, Handshake, Mail, PhoneCall, Server } from 'lucide-react'
 import { createFileRoute } from '@tanstack/react-router'
 
 import { SiteFooter, SiteHeader } from '@/components/site-shell'
@@ -11,7 +11,7 @@ export const Route = createFileRoute('/contact')({
       {
         name: 'description',
         content:
-          'Discuss AI engineering, software development, research computing, automation, AI receptionists, and teaming opportunities with Veteran AI Solutions LLC.',
+          'Discuss HPC and scientific computing, AI engineering, business automation, conversational AI, and teaming opportunities with Veteran AI Solutions LLC.',
       },
       { property: 'og:title', content: 'Contact | Veteran AI Solutions LLC' },
       { property: 'og:description', content: 'Discuss your technical requirements, automation needs, or teaming opportunity.' },
@@ -99,7 +99,7 @@ function Contact() {
               ) : (
                 <>
                   <div className="mb-7">
-                    <h2 className="font-display text-3xl font-semibold tracking-tight">Start a conversation</h2>
+                    <h2 className="font-display text-3xl font-semibold tracking-tight">Discuss Your Project</h2>
                     <p className="mt-3 text-sm leading-6 text-[#aebbd0]">
                       Share a few details about your organization and what you are looking for.
                     </p>
@@ -182,17 +182,11 @@ function Contact() {
                         className="w-full rounded-xl border border-white/12 bg-[#07111f] px-4 py-3.5 text-white outline-none transition focus:border-[#62d4ff]/65 focus:ring-2 focus:ring-[#62d4ff]/15"
                       >
                         <option value="" disabled>Select one</option>
-                        <option value="AI receptionist / missed calls">AI receptionist / missed calls</option>
-                        <option value="Lead capture and follow-up">Lead capture and follow-up</option>
-                        <option value="Scheduling / appointment automation">Scheduling / appointment automation</option>
-                        <option value="Custom workflow automation">Custom workflow automation</option>
-                        <option value="AI / machine learning development">AI / machine learning development</option>
-                        <option value="LLM applications / RAG">LLM applications / RAG</option>
-                        <option value="HPC / research computing">HPC / research computing</option>
-                        <option value="Custom software / systems integration">Custom software / systems integration</option>
-                        <option value="Data, analytics / computer vision">Data, analytics / computer vision</option>
+                        <option value="HPC & Scientific Computing">HPC &amp; Scientific Computing</option>
+                        <option value="AI & Business Automation">AI &amp; Business Automation</option>
+                        <option value="Conversational AI">Conversational AI</option>
                         <option value="Teaming / partnership">Teaming / partnership</option>
-                        <option value="Not sure yet">Not sure yet</option>
+                        <option value="Other">Other / not sure yet</option>
                       </select>
                     </label>
 
@@ -232,29 +226,21 @@ function Contact() {
             </div>
             <div className="min-w-0 lg:col-start-1 lg:row-start-2">
               <div className="grid gap-3">
-                <div className="flex items-start gap-4 rounded-[1.2rem] border border-white/10 bg-white/[0.035] p-5">
-                  <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#62d4ff]/10 text-[#62d4ff]">
-                    <Code2 className="size-5" aria-hidden="true" />
+                {[
+                  { title: 'HPC & Scientific Computing', description: 'Discuss Slurm workflows, scientific software, research computing, and computational results processing.', icon: Server },
+                  { title: 'AI & Business Automation', description: 'Explore custom AI applications, machine learning, RAG, systems integration, and workflow orchestration.', icon: BrainCircuit },
+                  { title: 'Conversational AI', description: 'Explore AI receptionists, intake, intelligent routing, missed-call recovery, scheduling, and human handoff.', icon: PhoneCall },
+                ].map(({ title, description, icon: Icon }) => (
+                  <div key={title} className="flex items-start gap-4 rounded-[1.2rem] border border-white/10 bg-white/[0.035] p-5">
+                    <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#62d4ff]/10 text-[#62d4ff]">
+                      <Icon className="size-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h2 className="font-display text-lg font-semibold">{title}</h2>
+                      <p className="mt-1 text-sm leading-6 text-[#aebbd0]">{description}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h2 className="font-display text-lg font-semibold">AI & software development</h2>
-                    <p className="mt-1 text-sm leading-6 text-[#aebbd0]">
-                      Discuss machine learning, LLM applications, research computing, custom software, and systems integration.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4 rounded-[1.2rem] border border-white/10 bg-white/[0.035] p-5">
-                  <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#8ef0c7]/10 text-[#8ef0c7]">
-                    <Workflow className="size-5" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h2 className="font-display text-lg font-semibold">Automation & conversational AI</h2>
-                    <p className="mt-1 text-sm leading-6 text-[#aebbd0]">
-                      Explore workflow automation, AI receptionists, intake, scheduling, and human handoff.
-                    </p>
-                  </div>
-                </div>
+                ))}
                 <div className="flex items-start gap-4 rounded-[1.2rem] border border-white/10 bg-white/[0.035] p-5">
                   <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#62d4ff]/10 text-[#62d4ff]">
                     <Handshake className="size-5" aria-hidden="true" />

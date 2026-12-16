@@ -1,7 +1,9 @@
 export function SiteHeader({ home = false }: { home?: boolean }) {
   const prefix = home ? '' : '/'
   const navigation = [
-    { label: 'Services', href: prefix + '#services' },
+    { label: 'HPC & Scientific Computing', href: prefix + '#hpc' },
+    { label: 'AI & Business Automation', href: prefix + '#automation' },
+    { label: 'Conversational AI', href: prefix + '#how' },
     { label: 'Experience', href: prefix + '#experience' },
     { label: 'About', href: prefix + '#about' },
     { label: 'Teaming', href: prefix + '#partner' },
@@ -9,11 +11,11 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#07111f]/95 backdrop-blur-xl">
-      <div className="mx-auto grid min-h-[5rem] w-[min(calc(100%-2.5rem),70rem)] grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 py-3 lg:flex lg:justify-between lg:gap-6 lg:py-0">
+      <div className="mx-auto grid min-h-[5rem] w-[min(calc(100%-2.5rem),70rem)] grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 py-3 xl:flex xl:justify-between xl:gap-5 xl:py-0">
         <a href="/" aria-label="Veteran AI Solutions home" className="w-fit rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#62d4ff]">
-          <img src="/veteran-ai-logo.svg" alt="Veteran AI Solutions" className="h-auto w-[10.5rem] sm:w-[14rem]" />
+          <img src="/veteran-ai-logo.svg" alt="Veteran AI Solutions" className="h-auto w-[10.5rem] sm:w-[13rem] xl:w-[12rem]" />
         </a>
-        <nav aria-label="Primary navigation" className="order-last col-span-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-[#aebbd0] sm:gap-x-7 sm:text-sm lg:order-none">
+        <nav aria-label="Primary navigation" className="order-last col-span-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-[#aebbd0] sm:gap-x-5 sm:text-sm xl:order-none xl:gap-x-4 xl:text-xs">
           {navigation.map((item) => (
             <a key={item.label} className="rounded-sm transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#62d4ff]" href={item.href}>{item.label}</a>
           ))}
