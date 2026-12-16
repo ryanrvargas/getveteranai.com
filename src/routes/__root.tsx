@@ -14,7 +14,7 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'Veteran AI Solutions',
+        title: 'Veteran AI Solutions LLC',
       },
       {
         name: 'theme-color',
