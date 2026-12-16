@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { LegalPage } from '@/components/legal-page'
+import { businessEmails } from '@/lib/business-emails'
 
 export const Route = createFileRoute('/terms')({
   head: () => ({
@@ -17,7 +18,7 @@ export const Route = createFileRoute('/terms')({
 
 function Terms() {
   return (
-    <LegalPage title="Terms & Conditions" updated="September 3, 2026">
+    <LegalPage title="Terms & Conditions" updated="December 16, 2026">
       <p>These Terms & Conditions govern your use of the Veteran AI Solutions website, forms, services, and messaging programs. By using our website or submitting a request, you agree to these Terms to the extent applicable to your use.</p>
 
       <h2>1. Services</h2>
@@ -60,7 +61,7 @@ function Terms() {
       <p>We may update these Terms from time to time. Updated Terms will be posted on this page with a revised &quot;Last updated&quot; date.</p>
 
       <h2>11. Contact</h2>
-      <p>For customer support, visit <a href="https://getveteranai.com">https://getveteranai.com</a>. For SMS messaging assistance, reply HELP. To unsubscribe from SMS messages, reply STOP.</p>
+      <p>For customer support, email <a href={`mailto:${businessEmails.support}`} className="break-all">{businessEmails.support}</a>. For billing inquiries, email <a href={`mailto:${businessEmails.billing}`} className="break-all">{businessEmails.billing}</a>. For contract inquiries, email <a href={`mailto:${businessEmails.contracts}`} className="break-all">{businessEmails.contracts}</a>. For general questions, use our <a href="/contact/">contact page</a>. For SMS messaging assistance, reply HELP. To unsubscribe from SMS messages, reply STOP.</p>
     </LegalPage>
   )
 }

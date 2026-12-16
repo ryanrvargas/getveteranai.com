@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { LegalPage } from '@/components/legal-page'
+import { businessEmails } from '@/lib/business-emails'
 
 export const Route = createFileRoute('/privacy')({
   head: () => ({
@@ -17,7 +18,7 @@ export const Route = createFileRoute('/privacy')({
 
 function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" updated="September 3, 2026">
+    <LegalPage title="Privacy Policy" updated="December 16, 2026">
       <p>Veteran AI Solutions ("Veteran AI Solutions") respects your privacy. This Privacy Policy explains what information we may collect, how we use it, and the choices available to you when you interact with our website, forms, services, and messaging programs.</p>
 
       <h2>1. Information we collect</h2>
@@ -53,7 +54,7 @@ function Privacy() {
       <p>We may update this Privacy Policy from time to time. The updated version will be posted on this page with a revised "Last updated" date.</p>
 
       <h2>10. Contact</h2>
-      <p>If you have questions about this Privacy Policy, please contact Veteran AI Solutions through the contact method made available on our website or service form.</p>
+      <p>If you have questions about this Privacy Policy, please contact Veteran AI Solutions at <a href={`mailto:${businessEmails.info}`} className="break-all">{businessEmails.info}</a> or through our <a href="/contact/">contact form</a>.</p>
     </LegalPage>
   )
 }

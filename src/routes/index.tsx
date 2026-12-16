@@ -20,6 +20,7 @@ import {
 import { createFileRoute } from '@tanstack/react-router'
 
 import { SiteFooter, SiteHeader } from '@/components/site-shell'
+import { businessEmails } from '@/lib/business-emails'
 
 const title = 'Veteran AI Solutions | AI Engineering, Automation & HPC'
 const description = 'Veteran-owned technical services specializing in HPC and scientific computing workflows, custom AI software, business automation and conversational AI.'
@@ -336,6 +337,10 @@ function Home() {
               <h2 className={sectionHeading}>About Veteran AI Solutions</h2>
               <p className="mt-5 text-lg leading-8 text-[#aebbd0]">Founded by Ryan Vargas, a Marine Corps veteran with a Computer Science background and a concentration in Artificial Intelligence at UNCW. We are a veteran-owned software business based in Wilmington, North Carolina.</p>
               <p className="mt-4 leading-7 text-[#aebbd0]">Our approach combines hands-on experience in AI, research computing, and operational automation with reproducible testing, practical deployment considerations, and solutions designed around the customer’s needs.</p>
+              <div className="mt-6">
+                <p className="text-sm font-semibold text-[#ccd5e4]">Founder inquiries</p>
+                <a href={`mailto:${businessEmails.founder}`} className="mt-2 inline-flex max-w-full items-start gap-2 text-sm font-semibold text-[#a9e8f5] underline-offset-4 hover:underline"><Mail className="mt-0.5 size-4 shrink-0" aria-hidden="true" /><span className="min-w-0 break-all">{businessEmails.founder}</span></a>
+              </div>
             </div>
             <div>
               <h3 className="font-display text-xl font-semibold">Businesses we work with</h3>
@@ -365,7 +370,10 @@ function Home() {
               </div>
               <div className="flex min-w-0 flex-col gap-3 lg:items-start lg:justify-self-end">
                 <a href="/contact/" className={primaryButton}>Discuss Your Project <ArrowRight className="size-4" aria-hidden="true" /></a>
-                <a href="mailto:veteranaisolutions@outlook.com" className="flex items-center gap-2 break-all text-sm font-semibold text-[#a9e8f5] underline-offset-4 hover:underline"><Mail className="size-4 shrink-0" aria-hidden="true" />veteranaisolutions@outlook.com</a>
+                <div>
+                  <p className="text-sm font-semibold text-[#ccd5e4]">Contracts & teaming inquiries</p>
+                  <a href={`mailto:${businessEmails.contracts}`} className="mt-2 inline-flex max-w-full items-start gap-2 text-sm font-semibold text-[#a9e8f5] underline-offset-4 hover:underline"><Mail className="mt-0.5 size-4 shrink-0" aria-hidden="true" /><span className="min-w-0 break-all">{businessEmails.contracts}</span></a>
+                </div>
               </div>
             </div>
           </div>

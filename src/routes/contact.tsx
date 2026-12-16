@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2, BrainCircuit, Handshake, Mail, PhoneCall, Ser
 import { createFileRoute } from '@tanstack/react-router'
 
 import { SiteFooter, SiteHeader } from '@/components/site-shell'
+import { businessEmails } from '@/lib/business-emails'
 
 export const Route = createFileRoute('/contact')({
   head: () => ({
@@ -252,9 +253,26 @@ function Contact() {
                 </div>
               </div>
 
-              <a href="mailto:veteranaisolutions@outlook.com" className="mt-6 flex items-center gap-2 break-all text-sm font-semibold text-[#a9e8f5] hover:underline">
-                <Mail className="size-4 shrink-0" aria-hidden="true" />veteranaisolutions@outlook.com
-              </a>
+              <section aria-labelledby="direct-email-heading" className="mt-8 rounded-[1.2rem] border border-white/10 bg-white/[0.035] p-5">
+                <h2 id="direct-email-heading" className="flex items-center gap-2 font-display text-xl font-semibold">
+                  <Mail className="size-5 shrink-0 text-[#62d4ff]" aria-hidden="true" /> Email us directly
+                </h2>
+                <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {[
+                    { label: 'General inquiries', email: businessEmails.info },
+                    { label: 'Contracts & teaming', email: businessEmails.contracts },
+                    { label: 'Billing & invoices', email: businessEmails.billing },
+                    { label: 'Technical support', email: businessEmails.support },
+                  ].map(({ label, email }) => (
+                    <div key={email} className="min-w-0">
+                      <dt className="text-sm font-semibold text-[#ccd5e4]">{label}</dt>
+                      <dd className="mt-1">
+                        <a href={`mailto:${email}`} className="break-all text-sm text-[#a9e8f5] underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#62d4ff]">{email}</a>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
 
               <div className="mt-8 border-l-2 border-[#8ef0c7]/40 pl-5">
                 <div className="text-sm font-bold uppercase tracking-[0.14em] text-[#8ef0c7]">What happens next</div>

@@ -1,3 +1,5 @@
+import { businessEmails } from '@/lib/business-emails'
+
 export function SiteHeader({ home = false }: { home?: boolean }) {
   const prefix = home ? '' : '/'
   const navigation = [
@@ -32,7 +34,7 @@ export function SiteFooter() {
       <div className="mx-auto flex w-[min(calc(100%-2.5rem),70rem)] flex-wrap items-center justify-between gap-5">
         <div>
           <div>© 2026 Veteran AI Solutions LLC</div>
-          <a className="mt-2 inline-block break-all text-[#a9e8f5] underline-offset-4 hover:underline" href="mailto:veteranaisolutions@outlook.com">veteranaisolutions@outlook.com</a>
+          <a className="mt-2 inline-block break-all text-[#a9e8f5] underline-offset-4 hover:underline" href={`mailto:${businessEmails.info}`}>{businessEmails.info}</a>
         </div>
         <div className="flex flex-wrap gap-5">
           <a className="underline-offset-4 transition hover:text-white hover:underline" href="/contact/">Contact</a>
